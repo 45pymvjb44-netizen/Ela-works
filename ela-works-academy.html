@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ELA Works Academy — Luxury Blow Dry Masterclass</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,400;1,9..144,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ivory:#FAF6F0;
+    --cream:#F3ECE1;
+    --beige:#E7DBC7;
+    --black:#1B1814;
+    --gold:#A9825A;
+    --gold-soft:#C7A97C;
+    --line: rgba(27,24,20,0.12);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--ivory);
+    color:var(--black);
+    font-family:'Inter',sans-serif;
+    font-weight:300;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.serif{
+    font-family:'Fraunces', serif;
+    font-weight:400;
+    letter-spacing:-0.01em;
+  }
+  .eyebrow{
+    font-family:'Inter',sans-serif;
+    font-size:11px;
+    letter-spacing:0.28em;
+    text-transform:uppercase;
+    color:var(--gold);
+    font-weight:500;
+  }
+  a{color:inherit;text-decoration:none;}
+  img{display:block;width:100%;height:100%;object-fit:cover;}
+  .container{max-width:1180px;margin:0 auto;padding:0 24px;}
+  section{padding:96px 0;position:relative;}
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity 1s cubic-bezier(.16,.84,.44,1), transform 1s cubic-bezier(.16,.84,.44,1);}
+  .reveal.in{opacity:1;transform:translateY(0);}
+
+  /* NAV */
+  nav{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:20px 24px;
+    background:rgba(250,246,240,0.0);
+    transition:background .4s ease, padding .4s ease, box-shadow .4s ease;
+  }
+  nav.scrolled{
+    background:rgba(250,246,240,0.92);
+    backdrop-filter: blur(10px);
+    padding:14px 24px;
+    box-shadow:0 1px 0 var(--line);
+  }
+  .logo{font-family:'Fraunces',serif;font-size:16px;letter-spacing:0.14em;text-transform:uppercase;}
+  .logo span{color:var(--gold);}
+  .nav-links{display:none;gap:36px;font-size:12px;letter-spacing:0.12em;text-transform:uppercase;}
+  .nav-cta{
+    display:none;
+    font-size:11px;letter-spacing:0.14em;text-transform:uppercase;
+    border:1px solid var(--black);padding:11px 22px;
+    transition:background .3s ease, color .3s ease;
+  }
+  .nav-cta:hover{background:var(--black);color:var(--ivory);}
+  .burger{width:26px;height:18px;position:relative;cursor:pointer;}
+  .burger span{position:absolute;left:0;width:100%;height:1px;background:var(--black);transition:all .3s ease;}
+  .burger span:nth-child(1){top:0;}
+  .burger span:nth-child(2){top:8px;}
+  .burger span:nth-child(3){top:16px;}
+  .burger.open span:nth-child(1){transform:translateY(8px) rotate(45deg);}
+  .burger.open span:nth-child(2){opacity:0;}
+  .burger.open span:nth-child(3){transform:translateY(-8px) rotate(-45deg);}
+  .mobile-menu{
+    position:fixed;inset:0;background:var(--ivory);z-index:99;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;
+    transform:translateY(-100%);transition:transform .5s cubic-bezier(.16,.84,.44,1);
+  }
+  .mobile-menu.open{transform:translateY(0);}
+  .mobile-menu a{font-family:'Fraunces',serif;font-size:26px;}
+
+  /* HERO */
+  .hero{
+    position:relative;height:100svh;min-height:640px;
+    display:flex;align-items:flex-end;
+    color:var(--ivory);
+  }
+  .hero-bg{position:absolute;inset:0;z-index:0;}
+  .hero-bg img{filter:saturate(0.9) brightness(0.72);}
+  .hero-bg::after{
+    content:'';position:absolute;inset:0;
+    background:linear-gradient(180deg, rgba(27,24,20,0.15) 0%, rgba(27,24,20,0.15) 40%, rgba(27,24,20,0.78) 100%);
+  }
+  .hero-content{position:relative;z-index:1;padding:0 24px 64px;width:100%;}
+  .hero-content .eyebrow{color:var(--gold-soft);margin-bottom:18px;display:block;}
+  .hero h1{font-size:clamp(34px,8vw,64px);line-height:1.08;max-width:760px;font-weight:400;}
+  .hero-sub{max-width:520px;margin-top:22px;font-size:15px;line-height:1.75;color:rgba(250,246,240,0.86);font-weight:300;}
+  .hero-actions{display:flex;flex-direction:column;gap:14px;margin-top:36px;max-width:340px;}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;
+    padding:16px 28px;font-size:11px;letter-spacing:0.16em;text-transform:uppercase;
+    transition:all .35s cubic-bezier(.16,.84,.44,1);cursor:pointer;border:1px solid transparent;
+    text-align:center;
+  }
+  .btn-primary{background:var(--gold);color:var(--ivory);}
+  .btn-primary:hover{background:var(--black);}
+  .btn-outline{border:1px solid rgba(250,246,240,0.55);color:var(--ivory);}
+  .btn-outline:hover{background:rgba(250,246,240,0.12);border-color:var(--ivory);}
+  .btn-dark{border:1px solid var(--black);color:var(--black);}
+  .btn-dark:hover{background:var(--black);color:var(--ivory);}
+
+  /* stroke divider - signature element */
+  .stroke-divider{width:100%;max-width:280px;height:14px;margin:28px auto 0;}
+  .stroke-divider.left{margin-left:0;}
+  .stroke-path{stroke:var(--gold);stroke-width:1.4;fill:none;stroke-dasharray:340;stroke-dashoffset:340;transition:stroke-dashoffset 1.4s cubic-bezier(.16,.84,.44,1);}
+  .reveal.in .stroke-path{stroke-dashoffset:0;}
+
+  /* ABOUT */
+  .about-grid{display:grid;grid-template-columns:1fr;gap:40px;align-items:center;}
+  .about-media{aspect-ratio:4/5;overflow:hidden;}
+  .about-text .eyebrow{margin-bottom:16px;display:block;}
+  .about-text h2{font-size:clamp(28px,5vw,42px);margin-bottom:22px;}
+  .about-text p{font-size:15px;color:rgba(27,24,20,0.72);margin-bottom:14px;max-width:480px;}
+  .badge-note{
+    margin-top:28px;padding:18px 22px;border:1px solid var(--line);
+    font-size:12.5px;letter-spacing:0.02em;color:var(--black);
+    display:flex;gap:12px;align-items:flex-start;
+  }
+  .badge-note .dot{width:6px;height:6px;border-radius:50%;background:var(--gold);margin-top:6px;flex-shrink:0;}
+
+  /* LEARN */
+  .learn-section{background:var(--cream);}
+  .section-head{text-align:center;max-width:640px;margin:0 auto 56px;}
+  .section-head .eyebrow{display:block;margin-bottom:14px;}
+  .section-head h2{font-size:clamp(28px,5vw,44px);}
+  .learn-list{display:grid;grid-template-columns:1fr;gap:0;border-top:1px solid var(--line);}
+  .learn-item{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:22px 4px;border-bottom:1px solid var(--line);
+    font-family:'Fraunces',serif;font-size:18px;
+  }
+  .learn-item .idx{font-family:'Inter',sans-serif;font-size:11px;color:var(--gold);letter-spacing:0.1em;}
+
+  /* SCHEDULE - signature timeline */
+  .schedule-section{position:relative;}
+  .timeline{max-width:760px;margin:0 auto;position:relative;}
+  .timeline::before{
+    content:'';position:absolute;left:74px;top:6px;bottom:6px;width:1px;
+    background:linear-gradient(180deg, var(--gold) 0%, var(--line) 100%);
+  }
+  .t-item{display:grid;grid-template-columns:74px 1fr;gap:24px;padding-bottom:44px;position:relative;}
+  .t-item:last-child{padding-bottom:0;}
+  .t-time{font-family:'Fraunces',serif;font-size:15px;color:var(--gold);padding-top:2px;position:relative;text-align:right;}
+  .t-time::after{
+    content:'';position:absolute;right:-28px;top:6px;width:9px;height:9px;border-radius:50%;
+    background:var(--ivory);border:1.5px solid var(--gold);
+  }
+  .t-body{padding-bottom:8px;}
+  .t-body h3{font-size:19px;margin-bottom:8px;}
+  .t-body p, .t-body ul{font-size:14px;color:rgba(27,24,20,0.68);}
+  .t-body ul{list-style:none;margin-top:8px;}
+  .t-body li{padding:3px 0;position:relative;padding-left:14px;}
+  .t-body li::before{content:'—';position:absolute;left:0;color:var(--gold-soft);}
+
+  /* INCLUDED */
+  .included-section{background:var(--black);color:var(--ivory);}
+  .included-section .eyebrow{color:var(--gold-soft);}
+  .included-section .section-head h2{color:var(--ivory);}
+  .included-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(250,246,240,0.14);border:1px solid rgba(250,246,240,0.14);}
+  .inc-item{background:var(--black);padding:32px 20px;text-align:center;}
+  .inc-item .serif{font-size:16px;display:block;}
+  .inc-item .small{font-size:11px;color:rgba(250,246,240,0.5);letter-spacing:0.08em;text-transform:uppercase;margin-top:6px;display:block;}
+
+  /* FAQ */
+  .faq-item{border-bottom:1px solid var(--line);}
+  .faq-q{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:24px 4px;cursor:pointer;font-family:'Fraunces',serif;font-size:17px;
+  }
+  .faq-q .plus{font-size:20px;color:var(--gold);transition:transform .35s ease;font-weight:300;}
+  .faq-item.open .plus{transform:rotate(45deg);}
+  .faq-a{max-height:0;overflow:hidden;transition:max-height .4s ease;}
+  .faq-a p{padding:0 4px 24px;font-size:14.5px;color:rgba(27,24,20,0.68);max-width:520px;}
+
+  /* BOOK */
+  .book-section{background:var(--cream);}
+  .countdown-wrap{
+    text-align:center;margin-bottom:52px;padding:32px 20px;
+    border:1px solid var(--line);background:var(--ivory);
+  }
+  .countdown-wrap .eyebrow{display:block;margin-bottom:16px;}
+  .countdown{display:flex;justify-content:center;gap:22px;}
+  .cd-unit{min-width:56px;}
+  .cd-num{font-family:'Fraunces',serif;font-size:clamp(26px,6vw,38px);color:var(--black);}
+  .cd-label{font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:rgba(27,24,20,0.5);margin-top:4px;}
+
+  .pricing{display:grid;grid-template-columns:1fr;gap:20px;max-width:760px;margin:0 auto;}
+  .price-card{
+    border:1px solid var(--line);padding:38px 30px;background:var(--ivory);
+    position:relative;transition:border-color .3s ease, transform .3s ease;
+  }
+  .price-card.featured{border-color:var(--gold);}
+  .price-card .tag{
+    position:absolute;top:-11px;left:30px;background:var(--gold);color:var(--ivory);
+    font-size:10px;letter-spacing:0.12em;text-transform:uppercase;padding:5px 12px;
+  }
+  .price-card h3{font-size:14px;letter-spacing:0.08em;text-transform:uppercase;font-family:'Inter',sans-serif;color:rgba(27,24,20,0.6);margin-bottom:14px;}
+  .price-card .price{font-family:'Fraunces',serif;font-size:44px;margin-bottom:6px;}
+  .price-card .price sup{font-size:16px;top:-14px;position:relative;font-family:'Inter',sans-serif;}
+  .price-card .date{font-size:13px;color:rgba(27,24,20,0.55);margin-bottom:24px;}
+
+  /* FORM */
+  .form-section{background:var(--ivory);}
+  .form-wrap{max-width:640px;margin:0 auto;border:1px solid var(--line);padding:44px 26px;background:var(--cream);}
+  .form-row{display:grid;grid-template-columns:1fr;gap:18px;margin-bottom:18px;}
+  .field label{font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:rgba(27,24,20,0.55);display:block;margin-bottom:8px;}
+  .field input, .field textarea{
+    width:100%;border:none;border-bottom:1px solid var(--line);background:transparent;
+    padding:10px 2px;font-family:'Inter',sans-serif;font-size:15px;color:var(--black);
+    transition:border-color .3s ease;
+  }
+  .field input:focus, .field textarea:focus{outline:none;border-color:var(--gold);}
+  .field textarea{resize:vertical;min-height:80px;}
+  .checkbox-row{display:flex;align-items:flex-start;gap:10px;margin:24px 0 28px;font-size:13px;color:rgba(27,24,20,0.7);}
+  .checkbox-row input{margin-top:3px;}
+  .form-msg{margin-top:18px;font-size:13.5px;padding:16px;display:none;}
+  .form-msg.success{display:block;background:rgba(169,130,90,0.12);border:1px solid var(--gold);}
+  .form-msg.error{display:block;background:rgba(180,60,50,0.08);border:1px solid rgba(180,60,50,0.4);}
+  .submit-btn{width:100%;border:none;}
+
+  /* FOOTER */
+  footer{background:var(--black);color:rgba(250,246,240,0.7);padding:64px 0 32px;}
+  .footer-grid{display:grid;grid-template-columns:1fr;gap:36px;}
+  .footer-logo{font-family:'Fraunces',serif;font-size:18px;color:var(--ivory);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:14px;}
+  .footer-col a{display:block;font-size:13px;padding:6px 0;transition:color .25s ease;}
+  .footer-col a:hover{color:var(--gold-soft);}
+  .footer-col h4{font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:rgba(250,246,240,0.4);margin-bottom:10px;}
+  .newsletter input{
+    width:100%;background:transparent;border:none;border-bottom:1px solid rgba(250,246,240,0.3);
+    padding:10px 2px;color:var(--ivory);font-size:14px;margin-bottom:12px;
+  }
+  .newsletter input:focus{outline:none;border-color:var(--gold);}
+  .footer-bottom{border-top:1px solid rgba(250,246,240,0.14);margin-top:48px;padding-top:24px;
+    font-size:11.5px;color:rgba(250,246,240,0.4);display:flex;flex-direction:column;gap:8px;}
+
+  @media(min-width:840px){
+    .container{padding:0 48px;}
+    section{padding:140px 0;}
+    .nav-links{display:flex;}
+    .nav-cta{display:inline-flex;}
+    .burger{display:none;}
+    .hero-actions{flex-direction:row;max-width:none;}
+    .about-grid{grid-template-columns:1fr 1fr;gap:80px;}
+    .learn-list{grid-template-columns:1fr 1fr;column-gap:60px;}
+    .included-grid{grid-template-columns:repeat(4,1fr);}
+    .pricing{grid-template-columns:1fr 1fr;}
+    .footer-grid{grid-template-columns:1.4fr 1fr 1fr 1.2fr;}
+    .countdown{gap:40px;}
+  }
+
+  /* MODAL */
+  .modal-overlay{
+    position:fixed;inset:0;background:rgba(27,24,20,0.55);z-index:200;
+    display:flex;align-items:flex-end;justify-content:center;
+    opacity:0;pointer-events:none;transition:opacity .35s ease;
+  }
+  .modal-overlay.open{opacity:1;pointer-events:auto;}
+  .modal-box{
+    background:var(--ivory);width:100%;max-width:640px;max-height:82vh;overflow-y:auto;
+    padding:36px 26px 40px;transform:translateY(24px);transition:transform .4s cubic-bezier(.16,.84,.44,1);
+    border-top:1px solid var(--gold);
+  }
+  .modal-overlay.open .modal-box{transform:translateY(0);}
+  .modal-head{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:22px;}
+  .modal-head h2{font-size:24px;}
+  .modal-close{font-size:26px;line-height:1;cursor:pointer;color:var(--gold);font-family:'Inter',sans-serif;font-weight:300;}
+  .modal-box h3{font-family:'Fraunces',serif;font-size:15px;margin:22px 0 8px;}
+  .modal-box h3:first-of-type{margin-top:0;}
+  .modal-box p, .modal-box li{font-size:13.5px;color:rgba(27,24,20,0.72);line-height:1.7;}
+  .modal-box ul{padding-left:18px;margin-top:4px;}
+  .modal-box .updated{font-size:11px;color:rgba(27,24,20,0.45);letter-spacing:0.06em;text-transform:uppercase;margin-bottom:18px;display:block;}
+
+  @media(min-width:840px){
+    .modal-overlay{align-items:center;}
+    .modal-box{max-height:76vh;padding:44px 48px 48px;border-top:none;border-left:3px solid var(--gold);}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .reveal{opacity:1 !important;transform:none !important;transition:none !important;}
+    .stroke-path{stroke-dashoffset:0 !important;transition:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="logo">ELA WORKS <span>ACADEMY</span></div>
+  <div class="nav-links">
+    <a href="#about">Masterclass</a>
+    <a href="#schedule">Schedule</a>
+    <a href="#included">Included</a>
+    <a href="#faq">FAQ</a>
+  </div>
+  <a href="#bookingForm" class="nav-cta">Reserve Your Seat</a>
+  <div class="burger" id="burger"><span></span><span></span><span></span></div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about">Masterclass</a>
+  <a href="#schedule">Schedule</a>
+  <a href="#included">Included</a>
+  <a href="#faq">FAQ</a>
+  <a href="#bookingForm">Reserve Your Seat</a>
+</div>
+
+<section class="hero">
+  <div class="hero-bg">
+    <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?q=80&w=1600&auto=format&fit=crop" alt="Luxury blow dry styling">
+  </div>
+  <div class="hero-content">
+    <span class="eyebrow">Look &amp; Learn Masterclass</span>
+    <h1>Master the Art of Luxury Blow Dry Styling</h1>
+    <p class="hero-sub">Join an exclusive Look &amp; Learn Blow Dry Masterclass, where you'll discover my signature blow dry techniques, professional styling methods, business insights and content creation tips developed through years of experience in the beauty industry.</p>
+    <div class="hero-actions">
+      <a href="#bookingForm" class="btn btn-primary">Reserve Your Seat</a>
+      <a href="#about" class="btn btn-outline">View Masterclass</a>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="container about-grid">
+    <div class="about-media reveal">
+      <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?q=80&w=1200&auto=format&fit=crop" alt="Blow dry demonstration">
+    </div>
+    <div class="about-text reveal">
+      <span class="eyebrow">About the Masterclass</span>
+      <h2>An exclusive Look &amp; Learn experience</h2>
+      <p>Students will observe my complete blow dry process from start to finish while taking notes and asking questions throughout the day.</p>
+      <p>The purpose of this masterclass is to give students a complete understanding of my professional workflow and techniques.</p>
+      <div class="badge-note">
+        <span class="dot"></span>
+        <span>This is not a hands-on training. You will watch, learn and ask questions — every technique explained in full.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="learn-section">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">What You Will Learn</span>
+      <h2>Demonstrated in full, start to finish</h2>
+    </div>
+    <div class="learn-list reveal" id="learnList"></div>
+  </div>
+</section>
+
+<section id="schedule" class="schedule-section">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">The Day</span>
+      <h2>Masterclass Schedule</h2>
+    </div>
+    <div class="timeline" id="timeline"></div>
+  </div>
+</section>
+
+<section id="included" class="included-section">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">What's Included</span>
+      <h2>Everything for the day</h2>
+    </div>
+    <div class="included-grid reveal" id="includedGrid"></div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Good to Know</span>
+      <h2>Frequently Asked Questions</h2>
+    </div>
+    <div style="max-width:640px;margin:0 auto;" class="reveal" id="faqList"></div>
+  </div>
+</section>
+
+<section id="book" class="book-section">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Book Your Seat</span>
+      <h2>Sunday, October 11, 2026</h2>
+    </div>
+
+    <div class="countdown-wrap reveal">
+      <span class="eyebrow">Early Bird Offer Ends In</span>
+      <div class="countdown" id="countdown">
+        <div class="cd-unit"><div class="cd-num" id="cd-days">--</div><div class="cd-label">Days</div></div>
+        <div class="cd-unit"><div class="cd-num" id="cd-hours">--</div><div class="cd-label">Hours</div></div>
+        <div class="cd-unit"><div class="cd-num" id="cd-mins">--</div><div class="cd-label">Mins</div></div>
+        <div class="cd-unit"><div class="cd-num" id="cd-secs">--</div><div class="cd-label">Secs</div></div>
+      </div>
+    </div>
+
+    <div class="pricing reveal">
+      <div class="price-card featured">
+        <span class="tag">Early Bird</span>
+        <h3>Early Bird Ticket</h3>
+        <div class="price">€199</div>
+        <div class="date">Limited seats · Sunday, October 11, 2026</div>
+        <a href="#bookingForm" class="btn btn-dark" style="width:100%;">Reserve Your Seat</a>
+      </div>
+      <div class="price-card">
+        <h3>Regular Ticket</h3>
+        <div class="price">€249</div>
+        <div class="date">Sunday, October 11, 2026</div>
+        <a href="#bookingForm" class="btn btn-dark" style="width:100%;">Reserve Your Seat</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="form-section" id="bookingForm">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Reservation</span>
+      <h2>Reserve Your Seat</h2>
+    </div>
+    <div class="form-wrap reveal">
+      <form id="bookForm">
+        <input type="hidden" name="_subject" value="New ELA Works Masterclass Booking">
+        <div class="form-row" style="grid-template-columns:1fr 1fr;">
+          <div class="field"><label>First Name</label><input type="text" required name="firstName"></div>
+          <div class="field"><label>Last Name</label><input type="text" required name="lastName"></div>
+        </div>
+        <div class="form-row">
+          <div class="field"><label>Email Address</label><input type="email" required name="email"></div>
+        </div>
+        <div class="form-row">
+          <div class="field"><label>Phone Number</label><input type="tel" required name="phone"></div>
+        </div>
+        <div class="form-row" style="grid-template-columns:1fr 1fr;">
+          <div class="field"><label>Business Name (optional)</label><input type="text" name="business"></div>
+          <div class="field"><label>Instagram Account (optional)</label><input type="text" name="instagram"></div>
+        </div>
+        <div class="form-row">
+          <div class="field"><label>Questions or Comments</label><textarea name="questions"></textarea></div>
+        </div>
+        <div class="checkbox-row">
+          <input type="checkbox" required id="terms">
+          <label for="terms">I agree to the Terms &amp; Conditions.</label>
+        </div>
+        <button type="submit" class="btn btn-primary submit-btn">Reserve Your Seat</button>
+        <div class="form-msg" id="formMsg"></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">ELA Works Academy</div>
+        <p style="font-size:13px;max-width:280px;color:rgba(250,246,240,0.55);">An exclusive beauty education experience for professionals who care about craft.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Connect</h4>
+        <a href="https://www.instagram.com/houdaela?igsh=MW1ndDc5N2o2ZHk5Nw%3D%3D&utm_source=qr" target="_blank" rel="noopener">Instagram</a>
+        <a href="mailto:houdaeela@outlook.com">Email</a>
+        <a href="https://wa.me/message/YIYFDSNNTSSJI1" target="_blank" rel="noopener">Contact</a>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <a href="#" id="openTerms">Terms &amp; Conditions</a>
+        <a href="#" id="openPrivacy">Privacy Policy</a>
+      </div>
+      <div class="footer-col newsletter">
+        <h4>Newsletter</h4>
+        <input type="email" placeholder="Your email address">
+        <a href="#" class="btn btn-outline" style="border-color:rgba(250,246,240,0.4);color:var(--ivory);width:100%;">Subscribe</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 ELA Works Academy. All rights reserved.</span>
+    </div>
+  </div>
+</footer>
+
+<div class="modal-overlay" id="termsModal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h2 class="serif">Terms &amp; Conditions</h2>
+      <span class="modal-close" data-close="termsModal">&times;</span>
+    </div>
+    <span class="updated">Last updated July 2026</span>
+
+    <h3>Payment &amp; Refunds</h3>
+    <p>All ticket sales are final. Once a booking is confirmed, <strong>no refunds will be issued</strong> under any circumstances, including non-attendance, illness, travel disruption or personal emergency.</p>
+    <ul>
+      <li>Payment in full is required at the time of booking to secure your seat.</li>
+      <li>Early Bird pricing is only valid until the advertised deadline and cannot be applied retroactively.</li>
+      <li>ELA Works Academy does not offer partial refunds or credit for late arrival or early departure on the day.</li>
+    </ul>
+
+    <h3>Transfers &amp; Rescheduling</h3>
+    <ul>
+      <li>Your seat may be transferred to another person free of charge, provided we are notified in writing at least 7 days before the masterclass date.</li>
+      <li>If ELA Works Academy needs to reschedule or cancel the event, registered guests will be offered a seat at the next available date. No cash refunds will be given in this scenario either.</li>
+    </ul>
+
+    <h3>Attendance</h3>
+    <ul>
+      <li>This is a Look &amp; Learn Masterclass. It is strictly observational — there is no hands-on training component.</li>
+      <li>Seats are limited and allocated on a first-paid, first-served basis.</li>
+      <li>Please arrive on time. Latecomers may miss theory or demonstration content that cannot be repeated.</li>
+      <li>ELA Works Academy reserves the right to refuse entry if payment has not been received in full.</li>
+    </ul>
+
+    <h3>Photography &amp; Content</h3>
+    <ul>
+      <li>Photos and videos may be taken throughout the day for training, marketing and social media purposes.</li>
+      <li>By attending, you consent to appearing in this content unless you notify us in writing in advance.</li>
+      <li>Recording, filming or reproducing the demonstration for commercial use is not permitted without written consent.</li>
+    </ul>
+
+    <h3>Conduct</h3>
+    <p>We ask all guests to treat staff, models and fellow attendees with respect. ELA Works Academy reserves the right to remove any attendee from the masterclass without refund in the case of disruptive or inappropriate behaviour.</p>
+  </div>
+</div>
+
+<div class="modal-overlay" id="privacyModal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h2 class="serif">Privacy Policy</h2>
+      <span class="modal-close" data-close="privacyModal">&times;</span>
+    </div>
+    <span class="updated">Last updated July 2026</span>
+
+    <h3>Information We Collect</h3>
+    <p>When you book a seat, we collect your name, email address, phone number and any optional details you provide, such as your business name or Instagram handle.</p>
+
+    <h3>How We Use Your Information</h3>
+    <ul>
+      <li>To confirm and manage your masterclass booking.</li>
+      <li>To send you booking confirmations and event-related updates.</li>
+      <li>To respond to questions submitted through the booking form.</li>
+    </ul>
+
+    <h3>Sharing</h3>
+    <p>We do not sell or share your personal information with third parties, other than the tools we use to process bookings and communications.</p>
+
+    <h3>Your Rights</h3>
+    <p>You may request access to, correction of, or deletion of your personal data at any time by contacting <a href="mailto:houdaeela@outlook.com" style="text-decoration:underline;">houdaeela@outlook.com</a>.</p>
+  </div>
+</div>
+
+<script>
+// ---------- Modals ----------
+function openModal(id){ document.getElementById(id).classList.add('open'); }
+function closeModal(id){ document.getElementById(id).classList.remove('open'); }
+document.getElementById('openTerms').addEventListener('click', (e)=>{ e.preventDefault(); openModal('termsModal'); });
+document.getElementById('openPrivacy').addEventListener('click', (e)=>{ e.preventDefault(); openModal('privacyModal'); });
+document.querySelectorAll('.modal-close').forEach(btn=>{
+  btn.addEventListener('click', ()=> closeModal(btn.dataset.close));
+});
+document.querySelectorAll('.modal-overlay').forEach(overlay=>{
+  overlay.addEventListener('click', (e)=>{ if(e.target === overlay) overlay.classList.remove('open'); });
+});
+
+// ---------- Data ----------
+const learnItems = [
+  "Professional consultation","Product knowledge","Hair preparation","Sectioning",
+  "Correct brush techniques","Creating maximum volume","Creating movement",
+  "Long-lasting blow dries","Smooth luxury finishes","My signature styling techniques",
+  "My personal tips & tricks","Common mistakes","Professional finishing",
+  "Hair fixation for long-lasting results"
+];
+const learnList = document.getElementById('learnList');
+learnItems.forEach((item,i)=>{
+  const div = document.createElement('div');
+  div.className = 'learn-item';
+  div.innerHTML = `<span>${item}</span><span class="idx">${String(i+1).padStart(2,'0')}</span>`;
+  learnList.appendChild(div);
+});
+
+const schedule = [
+  {time:"11:00", title:"Arrival", body:"Coffee &amp; tea, welcome, introduction and meet &amp; greet."},
+  {time:"11:30", title:"Theory Session", list:["Products","Brushes","Tools","Hair preparation","Blow dry foundations","Professional workflow"]},
+  {time:"12:15", title:"Live Blow Dry Demonstration", body:"A complete luxury blow dry demonstrated from start to finish. Every step, technique and decision explained. Students observe, take notes and ask questions."},
+  {time:"14:00", title:"Luxury Lunch", body:"A catered lunch is included, with networking among beauty professionals."},
+  {time:"15:00", title:"Business Q&A", list:["How I started my beauty business","Building a luxury brand","Pricing","Finding clients","Social media","Branding","My personal business journey"]},
+  {time:"16:00", title:"Luxury Finishing Techniques", list:["Hair fixation","Finishing products","Long-lasting styling","Luxury finishing details"]},
+  {time:"16:30", title:"Content Creation", list:["Lighting","Camera angles","Composition","Positioning your model","Before &amp; after photos","Instagram-worthy content"]},
+  {time:"17:00", title:"Closing", body:"Certificate presentation, group photos and networking."}
+];
+const timeline = document.getElementById('timeline');
+schedule.forEach(s=>{
+  const el = document.createElement('div');
+  el.className = 't-item';
+  const listHtml = s.list ? `<ul>${s.list.map(l=>`<li>${l}</li>`).join('')}</ul>` : `<p>${s.body}</p>`;
+  el.innerHTML = `<div class="t-time">${s.time}</div><div class="t-body"><h3>${s.title}</h3>${listHtml}</div>`;
+  timeline.appendChild(el);
+});
+
+const included = ["Luxury Lunch","Coffee & Tea","Luxury Goodie Bag","Workbook","Certificate of Attendance","Business Q&A","Live Demonstration","Networking"];
+const includedGrid = document.getElementById('includedGrid');
+included.forEach(item=>{
+  const div = document.createElement('div');
+  div.className = 'inc-item';
+  div.innerHTML = `<span class="serif">${item}</span>`;
+  includedGrid.appendChild(div);
+});
+
+const faqs = [
+  {q:"Is this hands-on?", a:"No. This is a Look &amp; Learn Masterclass. You will observe every step, take notes and ask questions throughout the day."},
+  {q:"Who is this for?", a:"Beauty professionals, hairstylists, make-up artists, beauty students and ambitious beginners."},
+  {q:"What's included in the ticket price?", a:"A luxury lunch, coffee &amp; tea, a luxury goodie bag, a workbook, a certificate of attendance, the business Q&A session, the live demonstration and networking."},
+  {q:"What should I bring?", a:"Just a notebook and your questions — everything else is provided on the day."}
+];
+const faqList = document.getElementById('faqList');
+faqs.forEach(f=>{
+  const div = document.createElement('div');
+  div.className = 'faq-item';
+  div.innerHTML = `<div class="faq-q"><span>${f.q}</span><span class="plus">+</span></div><div class="faq-a"><p>${f.a}</p></div>`;
+  div.querySelector('.faq-q').addEventListener('click', ()=>{
+    const isOpen = div.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i=>{i.classList.remove('open'); i.querySelector('.faq-a').style.maxHeight = null;});
+    if(!isOpen){
+      div.classList.add('open');
+      const a = div.querySelector('.faq-a');
+      a.style.maxHeight = a.scrollHeight + 'px';
+    }
+  });
+  faqList.appendChild(div);
+});
+
+// ---------- Nav scroll + mobile menu ----------
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', ()=>{
+  nav.classList.toggle('scrolled', window.scrollY > 40);
+});
+const burger = document.getElementById('burger');
+const mobileMenu = document.getElementById('mobileMenu');
+burger.addEventListener('click', ()=>{
+  burger.classList.toggle('open');
+  mobileMenu.classList.toggle('open');
+});
+mobileMenu.querySelectorAll('a').forEach(a=>a.addEventListener('click', ()=>{
+  burger.classList.remove('open'); mobileMenu.classList.remove('open');
+}));
+
+// ---------- Reveal on scroll ----------
+const revealEls = document.querySelectorAll('.reveal');
+const io = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+}, {threshold:0.15});
+revealEls.forEach(el=>io.observe(el));
+
+// ---------- Countdown ----------
+// Early bird offer end date (assumed 4 weeks before the masterclass date)
+const earlyBirdEnd = new Date("2026-09-13T23:59:59");
+function updateCountdown(){
+  const now = new Date();
+  const diff = earlyBirdEnd - now;
+  if(diff <= 0){
+    document.getElementById('countdown').innerHTML = '<div style="font-family:Fraunces,serif;font-size:18px;">Early Bird pricing has ended</div>';
+    return;
+  }
+  const d = Math.floor(diff/(1000*60*60*24));
+  const h = Math.floor((diff/(1000*60*60))%24);
+  const m = Math.floor((diff/(1000*60))%60);
+  const s = Math.floor((diff/1000)%60);
+  document.getElementById('cd-days').textContent = d;
+  document.getElementById('cd-hours').textContent = String(h).padStart(2,'0');
+  document.getElementById('cd-mins').textContent = String(m).padStart(2,'0');
+  document.getElementById('cd-secs').textContent = String(s).padStart(2,'0');
+}
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+// ---------- Booking form ----------
+const bookForm = document.getElementById('bookForm');
+const formMsg = document.getElementById('formMsg');
+// Registrations are sent to houdaeela@outlook.com via Formspree.
+const FORMSPREE_ENDPOINT = "https://formspree.io/f/xbdnaelw";
+bookForm.addEventListener('submit', async (e)=>{
+  e.preventDefault();
+  try{
+    const res = await fetch(FORMSPREE_ENDPOINT, {
+      method: "POST",
+      headers: { "Accept": "application/json" },
+      body: new FormData(bookForm)
+    });
+    if(res.ok){
+      formMsg.className = 'form-msg success';
+      formMsg.textContent = "Your seat has been successfully reserved. We can't wait to welcome you to the ELA Works Blow Dry Masterclass.";
+      bookForm.reset();
+    } else {
+      const result = await res.json().catch(()=>({}));
+      const detail = (result.errors && result.errors.map(x=>x.message).join(', ')) || "Please check your details and try again.";
+      formMsg.className = 'form-msg error';
+      formMsg.textContent = "We couldn't submit your reservation — " + detail;
+    }
+  }catch(err){
+    formMsg.className = 'form-msg error';
+    formMsg.textContent = "Something went wrong saving your reservation. Please try again or contact us directly.";
+  }
+});
+</script>
+
+</body>
+</html>
